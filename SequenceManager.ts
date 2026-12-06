@@ -672,6 +672,10 @@ export default class SequenceManager
                             throw new Error("Unknown imaging setup");
                         }
 
+                        if (!isi.active()) {
+                            throw new Error("Imaging setup is not active.");
+                        }
+
                         return isi;
                     }
 

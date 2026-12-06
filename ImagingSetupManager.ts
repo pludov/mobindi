@@ -40,6 +40,28 @@ export class ImagingSetupInstance {
         }
         return true;
     }
+
+    active() {
+        if (this.uid === null) {
+            return false;
+        }
+        const byuuid = this.manager.currentStatus.configuration.byuuid;
+        if (!Obj.hasKey(byuuid, this.uid)) {
+            return false;
+        }
+        const instance = byuuid[this.uid];
+        if (!instance) {
+            return false;
+        }
+        // if the setup is controlled by a profile, check the profile is active
+        if (instance.controlIndiProfileUid === null) { return true; }
+        const profile = this.manager.context.indiManager.profileManager.getProfile(instance.controlIndiProfileUid);
+        if (!profile || !profile.active) {
+            return false;
+        }
+
+        return true;
+    }
 }
 
 type StoredConfiguration = Omit<ImagingSetupStatus["configuration"], "byuuid"> & {
