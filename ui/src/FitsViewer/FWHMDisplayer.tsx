@@ -11,6 +11,7 @@ const logger = Log.logger(__filename);
 export type Props = {
     path: string|null;
     streamId: string|null;
+    streamSerial: string|null;
 };
 
 type RankedStar = ProcessorStarFieldOccurence & {
@@ -20,6 +21,7 @@ type RankedStar = ProcessorStarFieldOccurence & {
 export type State = {
     path: string|null;
     streamId: string|null;
+    streamSerial: string|null;
     value: string|null;
     stars: Array<RankedStar>;
     maxStarRank: number;
@@ -32,6 +34,7 @@ export default class FWHMDisplayer extends PureComponent<Props, State> {
         this.state = {
             path: null,
             streamId: null,
+            streamSerial: null,
             value: null,
             loading: false,
             maxStarRank: 0,
@@ -40,7 +43,7 @@ export default class FWHMDisplayer extends PureComponent<Props, State> {
     }
 
     async _loadData() {
-        if (this.props.path === this.state.path && this.props.streamId === this.state.streamId) {
+        if (this.props.path === this.state.path && this.props.streamId === this.state.streamId && this.props.streamSerial === this.state.streamSerial) {
             return;
         }
         // Start a new loading.
@@ -50,6 +53,7 @@ export default class FWHMDisplayer extends PureComponent<Props, State> {
             path: this.props.path,
             streamId: this.props.streamId,
             value: null,
+            streamSerial: this.props.streamSerial,
             loading: true
         });
         try {
@@ -57,8 +61,9 @@ export default class FWHMDisplayer extends PureComponent<Props, State> {
                 CancellationToken.CONTINUE,
                 {
                     starField: { "source": {
-                        path: this.props.path || "",
-                        streamId: this.props.streamId || "",
+                        path: this.props.path || undefined,
+                        stream: this.props.streamId || undefined,
+                        serial: this.props.streamSerial ? parseInt(this.props.streamSerial) : undefined,
                     }}
                 }
             );

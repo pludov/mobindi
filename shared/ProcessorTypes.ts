@@ -21,8 +21,10 @@ export type SucceededAstrometryResult = {
 export type AstrometryResult = FailedAstrometryResult|SucceededAstrometryResult;
 
 export type ProcessorContentRequest = {
-    path: string;
-    streamId: string;
+    path?: string;
+    stream?: string;
+    serial?: number;
+    exactSerial?: boolean;
 }
 
 export type ProcessorStarFieldRequest = {

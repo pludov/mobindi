@@ -378,7 +378,7 @@ class FitsViewer extends React.PureComponent<Props, State> {
                     onFinishMove={this.flushView}
                     value={viewSettings.levels[this.state.histogramView]}/>;
         } else if (this.state.fwhm) {
-            histogramView = <FWHMDisplayer path={this.props.path} streamId={this.props.streamId}/>
+            histogramView = <FWHMDisplayer path={this.props.path} streamId={this.props.streamId} streamSerial={this.props.streamSerial}/>
         } else {
             histogramView = null;
         }

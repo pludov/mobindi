@@ -108,7 +108,7 @@ export default class Histogram extends React.PureComponent<Props, State> {
     }
 
     async _loadData() {
-        if (this.props.path === this.state.path && this.props.streamId === this.state.streamId) {
+        if (this.props.path === this.state.path && this.props.streamId === this.state.streamId && this.props.streamSerial === this.state.streamSerial) {
             return;
         }
         // Start a new loading.
@@ -117,6 +117,7 @@ export default class Histogram extends React.PureComponent<Props, State> {
         this.setState({
             path: this.props.path,
             streamId: this.props.streamId,
+            streamSerial: this.props.streamSerial,
             value: null,
             loading: true
         });
@@ -126,8 +127,9 @@ export default class Histogram extends React.PureComponent<Props, State> {
                 {
                     histogram: {
                         "source": {
-                            path: this.props.path || "",
-                            streamId: this.props.streamId || "",
+                            path: this.props.path || undefined,
+                            stream: this.props.streamId || undefined,
+                            serial: this.props.streamSerial ? parseInt(this.props.streamSerial) : undefined,
                         },
                         options: {
                             maxBits: 8,
@@ -153,7 +155,7 @@ export default class Histogram extends React.PureComponent<Props, State> {
 
     _cancelLoadData() {
         // Not implemented
-        logger.warn('FIXME: canceling FWHMDisplayer is not implemented');
+        logger.warn('FIXME: canceling Histogram is not implemented');
     }
 
     componentWillUnmount() {
