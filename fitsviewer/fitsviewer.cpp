@@ -671,6 +671,9 @@ public:
 	void startJpegBlock() {
 		cgicc::HTTPResponseHeader header("HTTP/1.1", 200, "OK");
 		header.addHeader("Content-Type", "image/jpeg");
+		if (streaming) {
+			header.addHeader("Cache-Control", "no-store");
+		}
 		header.addHeader("Transfer-Encoding", "chunked");
 		header.addHeader("connection", "close");
 		sendHttpHeader(header);
